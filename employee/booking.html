@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Bookings | RickshawSync</title>
+    <link rel="icon" href="../images/rickshaw.jpg">
+    <link rel="stylesheet" href="booking.css">
+</head>
+<body class="employee">
+    <div id="page" hidden>
+        <header>
+            <a href="dashboard.html" class="brand">
+                <img src="../images/rickshaw.jpg" class="logo" alt="RickshawSync logo">
+                <span><b>RickshawSync</b><small>Employee Portal</small></span>
+            </a>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="registration.html">Rickshaw Registration</a>
+                <a href="booking.html" class="active">Day Booking</a>
+                <a href="profile.html">Profile</a>
+                <a href="../logout.php?portal=employee">Log out</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <small>EMPLOYEE PORTAL</small>
+                <h1>Day Bookings</h1>
+                <p>View whole-day bookings made by customers.</p>
+            </section>
+            <p id="notice" role="status" hidden></p>
+            <section class="panel">
+                <h2>Whole-Day Booking History</h2>
+                <div class="table-wrap">
+                    <table id="results" data-empty="No day bookings yet.">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Area</th>
+                                <th>Rickshaw No.</th>
+                                <th>Pickup Address</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <footer>© 2026 RickshawSync &middot; Employee Portal</footer>
+    </div>
+    <script src="../common.js"></script>
+    <script src="../records.js"></script>
+    <script src="employee.js"></script>
+    <script>
+        getData("booking.php?data=1");
+    </script>
+</body>
+</html>

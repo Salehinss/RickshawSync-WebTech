@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fare List | RickshawSync</title>
+    <link rel="icon" href="../images/rickshaw.jpg">
+    <link rel="stylesheet" href="fares.css">
+</head>
+<body class="admin">
+    <div id="page" hidden>
+        <header>
+            <a href="dashboard.html" class="brand">
+                <img src="../images/rickshaw.jpg" class="logo" alt="RickshawSync logo">
+                <span><b>RickshawSync</b><small>Admin Portal</small></span>
+            </a>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="records.html">Manage Records</a>
+                <a href="fares.html" class="active">Fare List</a>
+                <a href="stations.html">Charging Stations</a>
+                <a href="complaints.html">Complaints</a>
+                <a href="admins.html">Admin Accounts</a>
+                <a href="../logout.php?portal=admin">Log out</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <small>ADMIN PORTAL</small>
+                <h1>Fare List</h1>
+                <p>Set the current fare per kilometre for each distance range.</p>
+            </section>
+            <p id="notice" role="status" hidden></p>
+            <section class="panel">
+                <h2>Fare Range</h2>
+                <form id="recordForm" method="post" action="fares.php" novalidate onsubmit="return validateRecord(event, validateFareForm)">
+                    <input type="hidden" id="recordId" name="id">
+                    <div class="form-grid">
+                        <div>
+                            <label for="fareFrom">From (km)</label>
+                            <input type="number" id="fareFrom" name="fareFrom" min="0" max="10" step="0.01">
+                        </div>
+                        <div>
+                            <label for="fareTo">To (km)</label>
+                            <input type="number" id="fareTo" name="fareTo" min="0" max="10" step="0.01">
+                        </div>
+                        <div>
+                            <label for="fareRate">Fare per km (৳)</label>
+                            <input type="number" id="fareRate" name="fareRate" min="10" max="200" step="0.01">
+                        </div>
+                    </div>
+                    <p id="error" class="error" role="alert"></p>
+                    <div class="form-actions">
+                        <button type="submit" name="action" value="save" id="save" data-add="Add Fare" data-update="Update Fare">Add Fare</button>
+                        <button type="submit" name="action" value="delete" class="danger">Delete Record</button>
+                        <button type="button" class="secondary" onclick="clearRecord()">Clear</button>
+                    </div>
+                </form>
+            </section>
+            <section class="panel">
+                <h2>Current Fare Table</h2>
+                <p class="hint">Double-click a row to select it, or tap it on a touch screen.</p>
+                <div class="table-wrap">
+                    <table id="results" data-empty="No records available yet.">
+                        <thead>
+                            <tr>
+                                <th data-field="fareFrom">From (km)</th>
+                                <th data-field="fareTo">To (km)</th>
+                                <th data-field="fareRate">Fare per km (৳)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <footer>© 2026 RickshawSync &middot; Admin Portal</footer>
+    </div>
+    <script src="../common.js"></script>
+    <script src="../records.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        getData("fares.php?data=1");
+    </script>
+</body>
+</html>

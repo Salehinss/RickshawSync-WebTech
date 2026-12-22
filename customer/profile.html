@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Customer Profile | RickshawSync</title>
+    <link rel="icon" href="../images/rickshaw.jpg">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body class="customer">
+    <div id="page" hidden>
+        <header>
+            <a href="dashboard.html" class="brand">
+                <img src="../images/rickshaw.jpg" class="logo" alt="RickshawSync logo">
+                <span><b>RickshawSync</b><small>Customer Portal</small></span>
+            </a>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="availability.html">Availability</a>
+                <a href="booking.html">Day Booking</a>
+                <a href="complaints.html">Complaints</a>
+                <a href="donations.html">Donations</a>
+                <a href="fares.html">Fare List</a>
+                <a href="profile.html" class="active">Profile</a>
+                <a href="../logout.php?portal=customer">Log out</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <small>CUSTOMER PORTAL</small>
+                <h1>Update Customer Profile</h1>
+                <p>Leave both new password fields blank to keep your current password.</p>
+            </section>
+            <p id="notice" role="status" hidden></p>
+            <section class="panel">
+                <h2>Profile Information</h2>
+                <form method="post" action="profile.php" onsubmit="return validateAccount(false)" novalidate>
+                    <div class="form-grid">
+                        <div>
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" maxlength="100">
+                        </div>
+                        <div>
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" maxlength="150">
+                        </div>
+                        <div>
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" maxlength="11">
+                        </div>
+                        <div>
+                            <label for="stored">Current Password</label>
+                            <input type="text" id="stored" name="stored" value="########" readonly>
+                        </div>
+                        <div>
+                            <label for="password">New Password</label>
+                            <input type="password" id="password" name="password" autocomplete="new-password">
+                        </div>
+                        <div>
+                            <label for="confirm">Confirm New Password</label>
+                            <input type="password" id="confirm" name="confirm" autocomplete="new-password">
+                        </div>
+                    </div>
+                    <label><input type="checkbox" onclick="showNewPassword(this.checked)"> Show new password</label>
+                    <p id="error" class="error" role="alert"></p>
+                    <div class="form-actions">
+                        <button type="submit" name="action" value="update">Update Profile</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+        <footer>© 2026 RickshawSync &middot; Customer Portal</footer>
+    </div>
+    <script src="../common.js"></script>
+    <script src="../records.js"></script>
+    <script src="customer.js"></script>
+    <script>
+        getData("profile.php?data=1");
+    </script>
+</body>
+</html>

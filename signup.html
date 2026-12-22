@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Signup | RickshawSync</title>
+    <link rel="icon" href="images/rickshaw.jpg">
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body class="customer">
+    <main class="auth-main">
+        <section class="auth-title">
+            <h1>RickshawSync</h1>
+            <img src="images/rickshaw.jpg" class="logo" alt="Rickshaw illustration">
+            <p>Find a rickshaw nearby or book one for the whole day.</p>
+        </section>
+        <section class="auth-box">
+            <h2>Customer Signup</h2>
+            <p class="intro">Create your account to start booking.</p>
+            <form id="authForm" method="post" action="auth.php" novalidate onsubmit="return validateSignup()">
+                <input type="hidden" name="portal" value="customer">
+                <input type="hidden" name="action" value="signup">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" maxlength="100" autocomplete="name">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" maxlength="150" autocomplete="username" placeholder="example@gmail.com">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" maxlength="11" placeholder="01XXXXXXXXX">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 6 characters">
+                <label for="confirm">Confirm Password</label>
+                <input type="password" id="confirm" name="confirm" autocomplete="new-password">
+                <label class="terms"><input type="checkbox" id="terms" name="terms"> I agree to the Terms and Conditions.</label>
+                <p id="error" class="error" role="alert"></p>
+                <button type="submit">Create Account</button>
+            </form>
+            <p class="account">Already registered? <a href="index.html">Back to login</a></p>
+        </section>
+    </main>
+    <footer>© 2026 RickshawSync &middot; Customer Portal</footer>
+    <script src="common.js"></script>
+</body>
+</html>

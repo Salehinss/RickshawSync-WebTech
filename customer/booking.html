@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Rickshaw for a Day | RickshawSync</title>
+    <link rel="icon" href="../images/rickshaw.jpg">
+    <link rel="stylesheet" href="customer-form-pages.css">
+</head>
+<body class="customer">
+    <div id="page" hidden>
+        <header>
+            <a href="dashboard.html" class="brand">
+                <img src="../images/rickshaw.jpg" class="logo" alt="RickshawSync logo">
+                <span><b>RickshawSync</b><small>Customer Portal</small></span>
+            </a>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="availability.html">Availability</a>
+                <a href="booking.html" class="active">Day Booking</a>
+                <a href="complaints.html">Complaints</a>
+                <a href="donations.html">Donations</a>
+                <a href="fares.html">Fare List</a>
+                <a href="profile.html">Profile</a>
+                <a href="../logout.php?portal=customer">Log out</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <small>CUSTOMER PORTAL</small>
+                <h1>Book a Rickshaw for a Day</h1>
+                <p>Choose a registered rickshaw and book at least one day in advance.</p>
+            </section>
+            <p id="notice" role="status" hidden></p>
+            <section class="panel">
+                <h2>Day Booking Form</h2>
+                <form id="recordForm" method="post" action="booking.php" novalidate onsubmit="return validateRecord(event, validateDayBooking)">
+                    <input type="hidden" id="recordId" name="id">
+                    <div class="form-grid">
+                        <div>
+                            <label for="bookingDate">Booking Date</label>
+                            <input type="date" id="bookingDate" name="bookingDate">
+                        </div>
+                        <div>
+                            <label for="bookingRickshaw">Rickshaw Number</label>
+                            <select id="bookingRickshaw" name="bookingRickshaw" onchange="chooseRickshaw()">
+                                <option value="">Select Rickshaw</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="bookingArea">Service Area</label>
+                            <input type="text" id="bookingArea" name="bookingArea" readonly placeholder="Select a rickshaw first">
+                        </div>
+                        <div class="full">
+                            <label for="bookingPickup">Pickup Address</label>
+                            <textarea id="bookingPickup" name="bookingPickup" maxlength="255"></textarea>
+                        </div>
+                    </div>
+                    <p id="error" class="error" role="alert"></p>
+                    <div class="form-actions">
+                        <button type="submit" name="action" value="save" id="save" data-add="Book for a Day" data-update="Update Booking">Book for a Day</button>
+                        <button type="submit" name="action" value="delete" class="danger">Delete Record</button>
+                        <button type="button" class="secondary" onclick="clearRecord()">Clear</button>
+                    </div>
+                </form>
+            </section>
+            <section class="panel">
+                <h2>My Day Bookings</h2>
+                <p class="hint">Double-click a row to select it, or tap it on a touch screen.</p>
+                <div class="table-wrap">
+                    <table id="results" data-empty="No records available yet.">
+                        <thead>
+                            <tr>
+                                <th data-field="bookingDate">Date</th>
+                                <th data-field="bookingArea">Area</th>
+                                <th data-field="bookingRickshaw">Rickshaw No.</th>
+                                <th data-field="bookingPickup">Pickup Address</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <footer>© 2026 RickshawSync &middot; Customer Portal</footer>
+    </div>
+    <script src="../common.js"></script>
+    <script src="../records.js"></script>
+    <script src="customer.js"></script>
+    <script>
+        getData("booking.php?data=1");
+    </script>
+</body>
+</html>

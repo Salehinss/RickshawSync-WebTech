@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Complaints | RickshawSync</title>
+    <link rel="icon" href="../images/rickshaw.jpg">
+    <link rel="stylesheet" href="customer-form-pages.css">
+</head>
+<body class="customer">
+    <div id="page" hidden>
+        <header>
+            <a href="dashboard.html" class="brand">
+                <img src="../images/rickshaw.jpg" class="logo" alt="RickshawSync logo">
+                <span><b>RickshawSync</b><small>Customer Portal</small></span>
+            </a>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="availability.html">Availability</a>
+                <a href="booking.html">Day Booking</a>
+                <a href="complaints.html" class="active">Complaints</a>
+                <a href="donations.html">Donations</a>
+                <a href="fares.html">Fare List</a>
+                <a href="profile.html">Profile</a>
+                <a href="../logout.php?portal=customer">Log out</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <small>CUSTOMER PORTAL</small>
+                <h1>Customer Complaints</h1>
+                <p>Report a problem with a rickshaw or rider. Edited complaints return to pending review.</p>
+            </section>
+            <p id="notice" role="status" hidden></p>
+            <section class="panel">
+                <h2>Complaint Form</h2>
+                <form id="recordForm" method="post" action="complaints.php" novalidate onsubmit="return validateRecord(event, validateComplaint)">
+                    <input type="hidden" id="recordId" name="id">
+                    <div class="form-grid">
+                        <div>
+                            <label for="complaintRickshaw">Rickshaw Number</label>
+                            <input type="text" id="complaintRickshaw" name="complaintRickshaw" placeholder="R-101" maxlength="5">
+                        </div>
+                        <div>
+                            <label for="complaintRider">Rider Name</label>
+                            <input type="text" id="complaintRider" name="complaintRider" maxlength="100">
+                        </div>
+                        <div class="full">
+                            <label for="complaintDetails">Complaint Details</label>
+                            <textarea id="complaintDetails" name="complaintDetails" maxlength="2000"></textarea>
+                        </div>
+                    </div>
+                    <p id="error" class="error" role="alert"></p>
+                    <div class="form-actions">
+                        <button type="submit" name="action" value="save" id="save" data-add="Submit Complaint" data-update="Update Complaint">Submit Complaint</button>
+                        <button type="submit" name="action" value="delete" class="danger">Delete Record</button>
+                        <button type="button" class="secondary" onclick="clearRecord()">Clear</button>
+                    </div>
+                </form>
+            </section>
+            <section class="panel">
+                <h2>My Complaints</h2>
+                <p class="hint">Double-click a row to select it, or tap it on a touch screen.</p>
+                <div class="table-wrap">
+                    <table id="results" data-empty="No records available yet.">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th data-field="complaintRickshaw">Rickshaw No.</th>
+                                <th data-field="complaintRider">Rider</th>
+                                <th data-field="complaintDetails">Details</th>
+                                <th>Action Taken</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <footer>© 2026 RickshawSync &middot; Customer Portal</footer>
+    </div>
+    <script src="../common.js"></script>
+    <script src="../records.js"></script>
+    <script src="customer.js"></script>
+    <script>
+        getData("complaints.php?data=1");
+    </script>
+</body>
+</html>

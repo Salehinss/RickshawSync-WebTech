@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to RickshawSync | RickshawSync</title>
+    <link rel="icon" href="../images/rickshaw.jpg">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="customer">
+    <div id="page" hidden>
+        <header>
+            <a href="dashboard.html" class="brand">
+                <img src="../images/rickshaw.jpg" class="logo" alt="RickshawSync logo">
+                <span><b>RickshawSync</b><small>Customer Portal</small></span>
+            </a>
+            <nav>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="availability.html">Availability</a>
+                <a href="booking.html">Day Booking</a>
+                <a href="complaints.html">Complaints</a>
+                <a href="donations.html">Donations</a>
+                <a href="fares.html">Fare List</a>
+                <a href="profile.html">Profile</a>
+                <a href="../logout.php?portal=customer">Log out</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <small>CUSTOMER PORTAL</small>
+                <h1>Welcome to RickshawSync</h1>
+                <p>Check available rickshaws, view fares and book a whole day.</p>
+                <a href="availability.html" class="btn">Find a Rickshaw</a>
+            </section>
+            <p id="notice" role="status" hidden></p>
+            <section>
+                <h2>My Activity</h2>
+                <div class="grid">
+                    <div class="card">
+                        <p>My Day Bookings</p>
+                        <h3 id="bookings"></h3>
+                    </div>
+                    <div class="card">
+                        <p>My Complaints</p>
+                        <h3 id="complaints"></h3>
+                    </div>
+                    <div class="card">
+                        <p>My Donations</p>
+                        <h3 id="donations"></h3>
+                    </div>
+                    <div class="card">
+                        <p>Available Rickshaws</p>
+                        <h3 id="rickshaws"></h3>
+                    </div>
+                </div>
+            </section>
+            <section class="panel">
+                <h2>Before You Book</h2>
+                <p>Choose a rickshaw at least one day in advance. You can change or cancel your booking on the Day Booking page.</p>
+                <a href="booking.html" class="btn">Day Booking</a>
+            </section>
+        </main>
+        <footer>© 2026 RickshawSync &middot; Customer Portal</footer>
+    </div>
+    <script src="../common.js"></script>
+    <script src="../records.js"></script>
+    <script src="customer.js"></script>
+    <script>
+        getData("dashboard.php?data=1");
+    </script>
+</body>
+</html>

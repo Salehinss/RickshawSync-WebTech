@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Donation | RickshawSync</title>
+    <link rel="icon" href="../images/rickshaw.jpg">
+    <link rel="stylesheet" href="customer-pages.css">
+</head>
+<body class="customer">
+    <div id="page" hidden>
+        <header>
+            <a href="dashboard.html" class="brand">
+                <img src="../images/rickshaw.jpg" class="logo" alt="RickshawSync logo">
+                <span><b>RickshawSync</b><small>Customer Portal</small></span>
+            </a>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="availability.html">Availability</a>
+                <a href="booking.html">Day Booking</a>
+                <a href="complaints.html">Complaints</a>
+                <a href="donations.html" class="active">Donations</a>
+                <a href="fares.html">Fare List</a>
+                <a href="profile.html">Profile</a>
+                <a href="../logout.php?portal=customer">Log out</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <small>CUSTOMER PORTAL</small>
+                <h1>Make a Donation</h1>
+                <p>Record a donation for rickshaw pullers. No payment is collected.</p>
+            </section>
+            <p id="notice" role="status" hidden></p>
+            <section class="panel">
+                <h2>Donation Form</h2>
+                <form method="post" action="donations.php" onsubmit="return validateDonation()" novalidate>
+                    <label for="donationAmount">Donation Amount (৳)</label>
+                    <input type="number" id="donationAmount" name="amount" min="1" max="99999999" step="0.01">
+                    <label for="donationNote">Message (Optional)</label>
+                    <textarea id="donationNote" name="message" maxlength="255"></textarea>
+                    <p id="error" class="error" role="alert"></p>
+                    <button type="submit">Record Donation</button>
+                </form>
+            </section>
+            <section class="panel">
+                <h2>My Donation History</h2>
+                <div class="table-wrap">
+                    <table id="results" data-empty="No records available yet.">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Amount (৳)</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <footer>© 2026 RickshawSync &middot; Customer Portal</footer>
+    </div>
+    <script src="../common.js"></script>
+    <script src="../records.js"></script>
+    <script src="customer.js"></script>
+    <script>
+        getData("donations.php?data=1");
+    </script>
+</body>
+</html>

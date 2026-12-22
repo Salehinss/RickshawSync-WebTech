@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rickshaw Fare List | RickshawSync</title>
+    <link rel="icon" href="../images/rickshaw.jpg">
+    <link rel="stylesheet" href="customer-pages.css">
+</head>
+<body class="customer">
+    <div id="page" hidden>
+        <header>
+            <a href="dashboard.html" class="brand">
+                <img src="../images/rickshaw.jpg" class="logo" alt="RickshawSync logo">
+                <span><b>RickshawSync</b><small>Customer Portal</small></span>
+            </a>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="availability.html">Availability</a>
+                <a href="booking.html">Day Booking</a>
+                <a href="complaints.html">Complaints</a>
+                <a href="donations.html">Donations</a>
+                <a href="fares.html" class="active">Fare List</a>
+                <a href="profile.html">Profile</a>
+                <a href="../logout.php?portal=customer">Log out</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <small>CUSTOMER PORTAL</small>
+                <h1>Rickshaw Fare List</h1>
+                <p>Estimate the cost of a ride using the current fare table.</p>
+            </section>
+            <p id="notice" role="status" hidden></p>
+            <section class="panel">
+                <label for="distanceKm">Distance (km)</label>
+                <input class="filter" type="number" id="distanceKm" min="0.01" step="0.01" placeholder="Enter distance in km">
+                <button type="button" onclick="calculateFare()">Calculate Fare</button>
+                <p id="fareResult" aria-live="polite"></p>
+            </section>
+            <section class="panel">
+                <h2>Current Fare Table</h2>
+                <div class="table-wrap">
+                    <table id="results" data-empty="No records available yet.">
+                        <thead>
+                            <tr>
+                                <th>From (km)</th>
+                                <th>To (km)</th>
+                                <th>Fare per km (৳)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fareRows"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <footer>© 2026 RickshawSync &middot; Customer Portal</footer>
+    </div>
+    <script src="../common.js"></script>
+    <script src="../records.js"></script>
+    <script src="customer.js"></script>
+    <script>
+        getData("fares.php?data=1");
+    </script>
+</body>
+</html>

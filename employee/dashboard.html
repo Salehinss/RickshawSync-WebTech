@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration and Area Management | RickshawSync</title>
+    <link rel="icon" href="../images/rickshaw.jpg">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="employee">
+    <div id="page" hidden>
+        <header>
+            <a href="dashboard.html" class="brand">
+                <img src="../images/rickshaw.jpg" class="logo" alt="RickshawSync logo">
+                <span><b>RickshawSync</b><small>Employee Portal</small></span>
+            </a>
+            <nav>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="registration.html">Rickshaw Registration</a>
+                <a href="booking.html">Day Booking</a>
+                <a href="profile.html">Profile</a>
+                <a href="../logout.php?portal=employee">Log out</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <small>EMPLOYEE PORTAL</small>
+                <h1>Registration and Area Management</h1>
+                <p>Register rickshaws, assign charging stations and view bookings.</p>
+            </section>
+            <p id="notice" role="status" hidden></p>
+            <section>
+                <h2>Work Overview</h2>
+                <div class="grid">
+                    <div class="card">
+                        <p>Total Rickshaws</p>
+                        <h3 id="rickshaws"></h3>
+                    </div>
+                    <div class="card">
+                        <p>Total Employees</p>
+                        <h3 id="employees"></h3>
+                    </div>
+                    <div class="card">
+                        <p>Charging Stations</p>
+                        <h3 id="stations"></h3>
+                    </div>
+                </div>
+            </section>
+            <section class="panel">
+                <h2>Recent Rickshaw Records</h2>
+                <div class="table-wrap">
+                    <table id="results" data-empty="No records available yet.">
+                        <thead>
+                            <tr>
+                                <th>Rickshaw No.</th>
+                                <th>Rider Name</th>
+                                <th>NID</th>
+                                <th>Phone</th>
+                                <th>Area</th>
+                                <th>Charging Station</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <footer>© 2026 RickshawSync &middot; Employee Portal</footer>
+    </div>
+    <script src="../common.js"></script>
+    <script src="../records.js"></script>
+    <script src="employee.js"></script>
+    <script>
+        getData("dashboard.php?data=1");
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Rider and Rickshaw | RickshawSync</title>
+    <link rel="icon" href="../images/rickshaw.jpg">
+    <link rel="stylesheet" href="registration.css">
+</head>
+<body class="employee">
+    <div id="page" hidden>
+        <header>
+            <a href="dashboard.html" class="brand">
+                <img src="../images/rickshaw.jpg" class="logo" alt="RickshawSync logo">
+                <span><b>RickshawSync</b><small>Employee Portal</small></span>
+            </a>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="registration.html" class="active">Rickshaw Registration</a>
+                <a href="booking.html">Day Booking</a>
+                <a href="profile.html">Profile</a>
+                <a href="../logout.php?portal=employee">Log out</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <small>EMPLOYEE PORTAL</small>
+                <h1>Register Rider and Rickshaw</h1>
+                <p>Enter rider details and choose a charging station from the admin list.</p>
+            </section>
+            <p id="notice" role="status" hidden></p>
+            <section class="panel">
+                <h2>Rickshaw Registration</h2>
+                <form id="recordForm" method="post" action="registration.php" novalidate onsubmit="return validateRecord(event, validateRickshawRegistration)">
+                    <input type="hidden" id="recordId" name="id">
+                    <div class="form-grid">
+                        <div>
+                            <label for="rickNo">Rickshaw Number</label>
+                            <input type="text" id="rickNo" name="rickNo" placeholder="R-101" maxlength="5">
+                        </div>
+                        <div>
+                            <label for="riderName">Rider Name</label>
+                            <input type="text" id="riderName" name="riderName" maxlength="100">
+                        </div>
+                        <div>
+                            <label for="riderNid">NID Number</label>
+                            <input type="text" id="riderNid" name="riderNid" maxlength="17">
+                        </div>
+                        <div>
+                            <label for="riderPhn">Phone Number</label>
+                            <input type="tel" id="riderPhn" name="riderPhn" maxlength="11">
+                        </div>
+                        <div>
+                            <label for="riderArea">Area</label>
+                            <input type="text" id="riderArea" name="riderArea" maxlength="100" placeholder="Dhanmondi">
+                        </div>
+                        <div>
+                            <label for="station">Charging Station</label>
+                            <select id="station" name="station">
+                                <option value="">Select Charging Station</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p id="error" class="error" role="alert"></p>
+                    <div class="form-actions">
+                        <button type="submit" name="action" value="save" id="save" data-add="Register Rickshaw" data-update="Update Rickshaw">Register Rickshaw</button>
+                        <button type="submit" name="action" value="delete" class="danger">Delete Record</button>
+                        <button type="button" class="secondary" onclick="clearRecord()">Clear</button>
+                    </div>
+                </form>
+            </section>
+            <section class="panel">
+                <h2>Registered Rickshaws</h2>
+                <p class="hint">Double-click a row to select it, or tap it on a touch screen.</p>
+                <div class="table-wrap">
+                    <table id="results" data-empty="No records available yet.">
+                        <thead>
+                            <tr>
+                                <th data-field="rickNo">Rickshaw No.</th>
+                                <th data-field="riderName">Rider Name</th>
+                                <th data-field="riderNid">NID</th>
+                                <th data-field="riderPhn">Phone</th>
+                                <th data-field="riderArea">Area</th>
+                                <th data-field="station">Charging Station</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <footer>© 2026 RickshawSync &middot; Employee Portal</footer>
+    </div>
+    <script src="../common.js"></script>
+    <script src="../records.js"></script>
+    <script src="employee.js"></script>
+    <script>
+        getData("registration.php?data=1");
+    </script>
+</body>
+</html>
